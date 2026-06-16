@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چقدر چرخه فروش داری؟ | حسین سلیمانی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', system-ui, sans-serif;
+            background-color: #0f0f0f;
+        }
+        
+        .quiz-container {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        
+        .option {
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .option.selected {
+            background-color: #C5A26F;
+            color: #0f0f0f;
+            border-color: #C5A26F;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+        
+        .section {
+            display: none !important;
+        }
+        
+        .section.active {
+            display: block !important;
+        }
+
+        .section.active.is-flex {
+            display: flex !important;
+        }
+        
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-[#0f0f0f] text-slate-200">
+    
+    <!-- صفحه شروع -->
+    <div id="hero" class="section active is-flex min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-2xl text-center">
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-12 bg-[#C5A26F] rounded-2xl mb-6">
+                    <span class="text-[#0f0f0f] text-4xl font-bold">∞</span>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">حسین سلیمانی</h1>
+            <p class="text-2xl text-[#C5A26F] font-semibold mb-8">خالق چرخه فروش بی‌نهایت</p>
+            
+            <div class="bg-[#1a1a1a] border border-[#333] rounded-3xl p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-2">چقدر چرخه فروش داری؟</h2>
+                <p class="text-[#C5A26F] text-lg">تست کشف وضعیت واقعی فروش کسب‌وکارت</p>
+            </div>
+            
+            <button onclick="startQuiz()" 
+                    class="bg-[#C5A26F] hover:bg-[#d4b17e] transition-all text-[#0f0f0f] font-bold py-4 px-10 rounded-2xl text-xl flex items-center gap-3 mx-auto">
+                <span>شروع تست</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <p class="text-slate-500 text-sm mt-6">زمان تقریبی: ۲ دقیقه</p>
+        </div>
+    </div>
+
+    <!-- صفحه تست -->
+    <div id="quiz" class="section min-h-screen px-6 py-12">
+        <div class="quiz-container">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span id="question-number" class="text-[#C5A26F] font-bold">سوال ۱ از ۶</span>
+                </div>
+                <div class="text-sm text-slate-400">
+                    <span id="progress-text">۱۷٪</span>
+                </div>
+            </div>
+            
+            <div class="w-full bg-[#222] rounded-full h-2 mb-8">
+                <div id="progress-bar" class="progress-bar bg-[#C5A26F] h-2 rounded-full" style="width: 17%"></div>
+            </div>
+
+            <div class="bg-[#1a1a1a] border border-[#333] rounded-3xl p-8 mb-6">
+                <h3 id="question-text" class="text-2xl font-bold leading-tight"></h3>
+            </div>
+
+            <div id="options-container" class="space-y-3"></div>
+
+            <div class="flex justify-between mt-8">
+                <button onclick="prevQuestion()" id="prev-btn"
+                        class="px-6 py-3 text-slate-400 hover:text-white transition-colors flex items-center gap-2">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>قبلی</span>
+                </button>
+                
+                <button onclick="nextQuestion()" id="next-btn"
+                        class="bg-[#C5A26F] hover:bg-[#d4b17e] text-[#0f0f0f] px-8 py-3 rounded-2xl font-semibold flex items-center gap-2">
+                    <span id="next-btn-text">بعدی</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه نتیجه + فرم -->
+    <div id="result" class="section min-h-screen px-6 py-12">
+        <div class="quiz-container">
+            <div class="result-card rounded-3xl p-8 text-white text-center mb-8">
+                <div class="mb-4">
+                    <i class="fas fa-tachometer-alt text-5xl mb-4"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">نتیجه تست شما</h2>
+                <div id="score-display" class="text-6xl font-black my-4"></div>
+                <p id="score-text" class="text-xl text-[#C5A26F]"></p>
+            </div>
+
+            <div class="bg-[#1a1a1a] border border-[#333] rounded-3xl p-8 mb-8">
+                <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                    <i class="fas fa-user-tie text-[#C5A26F]"></i>
+                    <span>تحلیل وضعیت شما</span>
+                </h3>
+                <div id="analysis-text" class="text-slate-300 leading-relaxed"></div>
+            </div>
+
+            <!-- فرم اطلاعات -->
+            <div class="bg-[#1a1a1a] border border-[#333] rounded-3xl p-8">
+                <h3 class="font-bold text-2xl mb-2 text-center">مشاوره رایگان انتخاب مسیر</h3>
+                <p class="text-center text-slate-400 mb-6">جلسه ۳۰ دقیقه‌ای رایگان با حسین سلیمانی</p>
+                
+                <form id="lead-form" onsubmit="submitLead(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <input type="text" id="name" placeholder="نام و نام خانوادگی" 
+                                   class="w-full bg-[#222] border border-[#444] rounded-2xl px-5 py-3.5 focus:outline-none focus:border-[#C5A26F]" required>
+                        </div>
+                        <div>
+                            <input type="tel" id="phone" placeholder="شماره تلفن" 
+                                   class="w-full bg-[#222] border border-[#444] rounded-2xl px-5 py-3.5 focus:outline-none focus:border-[#C5A26F]" required>
+                        </div>
+                        <div>
+                            <input type="email" id="email" placeholder="ایمیل (اختیاری)" 
+                                   class="w-full bg-[#222] border border-[#444] rounded-2xl px-5 py-3.5 focus:outline-none focus:border-[#C5A26F]">
+                        </div>
+                    </div>
+                    
+                    <button type="submit"
+                            class="mt-6 w-full bg-[#C5A26F] hover:bg-[#d4b17e] transition-all text-[#0f0f0f] font-bold py-4 rounded-2xl text-lg flex items-center justify-center gap-2">
+                        <span>درخواست مشاوره رایگان</span>
+                        <i class="fas fa-calendar-check"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه تشکر - فقط بعد از ثبت فرم نمایش داده می‌شه -->
+    <div id="thankyou" class="section is-flex min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-md text-center">
+            <div class="text-[#C5A26F] mb-6">
+                <i class="fas fa-check-circle text-6xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-3">درخواست شما ثبت شد!</h2>
+            <p class="text-slate-400 mb-8">به زودی با شما تماس خواهیم گرفت.</p>
+            
+            <div class="text-sm text-slate-500">
+                با تشکر از اعتماد شما<br>
+                <span class="text-[#C5A26F]">حسین سلیمانی</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "در حال حاضر چقدر سیستم منظم برای جذب مشتری داری؟", options: [
+                { text: "هیچ سیستمی ندارم", score: 1 },
+                { text: "گاهی اوقات مشتری می‌آید", score: 2 },
+                { text: "یک سیستم نیمه‌فعال دارم", score: 3 },
+                { text: "سیستم قوی و خودکار دارم", score: 4 }
+            ]},
+            { q: "مشتریانت بعد از خرید اول، چقدر دوباره از تو خرید می‌کنند؟", options: [
+                { text: "تقریباً هیچ‌کس", score: 1 },
+                { text: "کمتر از ۲۰٪", score: 2 },
+                { text: "بین ۲۰ تا ۵۰٪", score: 3 },
+                { text: "بیش از ۵۰٪", score: 4 }
+            ]},
+            { q: "آیا فرآیند مشخصی برای تبدیل لید به مشتری داری؟", options: [
+                { text: "هیچ فرآیندی ندارم", score: 1 },
+                { text: "فرآیند نامنظم و اتفاقی", score: 2 },
+                { text: "فرآیند نسبتاً مشخص", score: 3 },
+                { text: "فرآیند دقیق و مستند", score: 4 }
+            ]},
+            { q: "چقدر از ارجاع مشتری (Referral) استفاده می‌کنی؟", options: [
+                { text: "اصلاً ارجاع نمی‌گیرم", score: 1 },
+                { text: "گاهی اتفاقی ارجاع می‌گیرم", score: 2 },
+                { text: "سیستم ارجاع ساده دارم", score: 3 },
+                { text: "سیستم ارجاع قوی و خودکار", score: 4 }
+            ]},
+            { q: "آیا فروش‌های تکراری (Repeat Business) داری؟", options: [
+                { text: "تقریباً هیچ", score: 1 },
+                { text: "بسیار کم", score: 2 },
+                { text: "متوسط", score: 3 },
+                { text: "بسیار بالا", score: 4 }
+            ]},
+            { q: "چقدر زمان صرف فروش مستقیم می‌کنی؟", options: [
+                { text: "تقریباً تمام وقتم", score: 1 },
+                { text: "بیشتر وقتم", score: 2 },
+                { text: "زمان متوسطی", score: 3 },
+                { text: "خیلی کم (سیستم خودکار)", score: 4 }
+            ]}
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            showSection('quiz');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').innerHTML = q.q;
+            document.getElementById('question-number').innerHTML = `سوال ${currentQuestion + 1} از ${questions.length}`;
+            
+            const progress = Math.round(((currentQuestion) / questions.length) * 100);
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').innerHTML = `${progress}%`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = `option cursor-pointer bg-[#1a1a1a] border border-[#444] hover:border-[#C5A26F] rounded-2xl p-4 flex items-center`;
+                div.innerHTML = `
+                    <div class="flex-1">${option.text}</div>
+                    <div class="w-6 h-6 rounded-full border border-[#555] flex-shrink-0"></div>
+                `;
+                div.onclick = () => selectOption(div, index);
+
+                // نمایش انتخاب قبلی اگر کاربر برگشته
+                if (answers[currentQuestion] === index) {
+                    div.classList.add('selected', 'border-[#C5A26F]');
+                    div.classList.remove('border-[#444]');
+                }
+
+                container.appendChild(div);
+            });
+
+            document.getElementById('prev-btn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            document.getElementById('next-btn-text').innerHTML = currentQuestion === questions.length - 1 ? 'مشاهده نتیجه' : 'بعدی';
+        }
+
+        function selectOption(element, index) {
+            document.querySelectorAll('#options-container .option').forEach(el => {
+                el.classList.remove('selected', 'border-[#C5A26F]');
+                el.classList.add('border-[#444]');
+            });
+            element.classList.add('selected', 'border-[#C5A26F]');
+            element.classList.remove('border-[#444]');
+            answers[currentQuestion] = index;
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('لطفاً یک گزینه را انتخاب کنید');
+                return;
+            }
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showResult() {
+            showSection('result');
+
+            let totalScore = 0;
+            answers.forEach((answerIndex, qIndex) => {
+                totalScore += questions[qIndex].options[answerIndex].score;
+            });
+
+            const maxScore = questions.length * 4;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+
+            document.getElementById('score-display').innerHTML = `${percentage}<span class="text-3xl align-super">٪</span>`;
+            
+            let scoreText = '';
+            let analysis = '';
+
+            if (percentage < 35) {
+                scoreText = 'چرخه فروش ضعیف';
+                analysis = 'در حال حاضر چرخه فروش مشخص و مؤثری نداری. پتانسیل بسیار بالایی برای رشد وجود دارد.';
+            } else if (percentage < 55) {
+                scoreText = 'چرخه فروش متوسط';
+                analysis = 'بعضی اجزای چرخه فروش را داری، اما هنوز سیستم منظم و قدرتمندی ساخته نشده است.';
+            } else if (percentage < 75) {
+                scoreText = 'چرخه فروش خوب';
+                analysis = 'چرخه فروش نسبتاً خوبی داری، اما هنوز جا برای بهینه‌سازی و اتوماسیون بیشتر وجود دارد.';
+            } else {
+                scoreText = 'چرخه فروش قوی';
+                analysis = 'چرخه فروش بسیار خوبی داری! حالا زمان آن است که آن را به سطح «بی‌نهایت» برسانی.';
+            }
+
+            document.getElementById('score-text').innerHTML = scoreText;
+            document.getElementById('analysis-text').innerHTML = analysis;
+
+            // ریست فرم
+            document.getElementById('lead-form').reset();
+        }
+
+        function submitLead(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+
+            console.log('لید جدید:', { name, phone, email });
+
+            // بعد از ثبت فرم، فقط صفحه تشکر نمایش داده می‌شه
+            showSection('thankyou');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('quiz').classList.contains('active')) {
+                if (e.key === 'Enter') nextQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
